@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "leaderboard": {
+      ".read": true,
+      "$scoreId": {
+        ".write": "auth != null && !data.exists() && newData.child('userId').val() === auth.uid && newData.child('score').isNumber() && newData.child('score').val() >= 0 && newData.child('score').val() <= 10000",
+        ".validate": "newData.hasChildren(['username', 'score', 'timestamp', 'date', 'userId', 'verified'])"
+      }
+    }
+  }
+}
